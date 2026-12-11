@@ -18,6 +18,23 @@ def make_title(question: str) -> str:
     return text if len(text) <= TITLE_LENGTH else text[: TITLE_LENGTH - 1].rstrip() + "…"
 
 
+def conversation_to_markdown(title: str, messages: list[ChatMessage]) -> str:
+    """A chat as a Markdown transcript, each answer followed by its numbered sources."""
+    lines = [f"# {title}", ""]
+    for m in messages:
+        lines += [f"**{'You' if m.role == 'user' else 'Assistant'}:**", "", m.content, ""]
+        for c in (m.response or {}).get("citations", []):
+            if c.get("type") == "web":
+                source = f"[{c.get('title') or c.get('url')}]({c.get('url')})"
+            else:
+                page = f", page {c['page']}" if c.get("page") else ""
+                source = f"{c.get('filename')}{page}"
+            lines.append(f"> [{c.get('label')}] {source}")
+        if m.response and m.response.get("citations"):
+            lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 async def get_owned_conversation(
     session: AsyncSession, user_id: uuid.UUID, conversation_id: uuid.UUID
 ) -> Conversation:

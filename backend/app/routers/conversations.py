@@ -1,10 +1,11 @@
 import uuid
 
 from fastapi import APIRouter, status
+from fastapi.responses import PlainTextResponse
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from app.conversations import get_owned_conversation
+from app.conversations import conversation_to_markdown, get_owned_conversation
 from app.deps import CurrentUser, SessionDep
 from app.models import Conversation
 from app.schemas import ConversationDetail, ConversationOut, ConversationRename
@@ -34,6 +35,24 @@ async def get_conversation(
         select(Conversation)
         .where(Conversation.id == conversation_id)
         .options(selectinload(Conversation.messages))
+    )
+
+
+@router.get("/{conversation_id}/export", response_class=PlainTextResponse)
+async def export_conversation(
+    conversation_id: uuid.UUID, session: SessionDep, user: CurrentUser
+) -> PlainTextResponse:
+    """Download one chat as a Markdown transcript with its sources."""
+    await get_owned_conversation(session, user.id, conversation_id)
+    conversation = await session.scalar(
+        select(Conversation)
+        .where(Conversation.id == conversation_id)
+        .options(selectinload(Conversation.messages))
+    )
+    return PlainTextResponse(
+        conversation_to_markdown(conversation.title, conversation.messages),
+        media_type="text/markdown; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="chat-{conversation_id}.md"'},
     )
 
 
