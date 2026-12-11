@@ -10,7 +10,7 @@ const sans = Manrope({ variable: "--font-sans", subsets: ["latin"] });
 const heading = Fraunces({ variable: "--font-heading", subsets: ["latin"], axes: ["SOFT", "WONK"] });
 
 export const metadata: Metadata = {
-  title: "RAG Chatbot",
+  title: "DocuCite",
   description: "Chat with your documents, with citations.",
 };
 
