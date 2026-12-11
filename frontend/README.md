@@ -1,6 +1,6 @@
 # Frontend
 
-The Next.js website of the RAG Chatbot. See the [main README](../README.md) for the project overview and setup.
+The Next.js website of DocuCite. See the [main README](../README.md) for the project overview and setup.
 
 ```bash
 npm install

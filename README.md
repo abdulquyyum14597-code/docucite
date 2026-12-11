@@ -1,4 +1,4 @@
-# RAG Chatbot
+# DocuCite
 
 **Chat with your documents. Every answer cites its sources.**
 
@@ -97,7 +97,7 @@ You need [Docker](https://www.docker.com/), [uv](https://docs.astral.sh/uv/) and
 
 ```bash
 git clone https://github.com/abdulquyyum14597-code/docucite.git
-cd rag-chatbot
+cd docucite
 cp .env.example .env          # then fill in GROQ_API_KEY (and LangSmith if you want traces)
 
 docker compose up -d --wait   # Postgres + pgvector
