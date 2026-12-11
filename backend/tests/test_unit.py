@@ -57,3 +57,25 @@ def test_token_roundtrip_and_tamper_detection():
     assert decode_access_token(token) == uid
     with pytest.raises(jwt.InvalidTokenError):
         decode_access_token(token + "x")
+
+
+def test_conversation_to_markdown_lists_sources_under_each_answer():
+    from app.conversations import conversation_to_markdown
+    from app.models import ChatMessage
+
+    citations = [
+        {"label": "1", "type": "document", "filename": "handbook.pdf", "page": 3, "snippet": "x"},
+        {"label": "W1", "type": "web", "title": "Docs", "url": "https://ex.com", "snippet": "y"},
+    ]
+    md = conversation_to_markdown(
+        "Leave policy",
+        [
+            ChatMessage(role="user", content="How many days?"),
+            ChatMessage(role="assistant", content="25 [1]", response={"citations": citations}),
+        ],
+    )
+    assert md.startswith("# Leave policy\n")
+    assert "**You:**\n\nHow many days?" in md
+    assert "> [1] handbook.pdf, page 3" in md
+    assert "> [W1] [Docs](https://ex.com)" in md
+    assert md.endswith("\n") and not md.endswith("\n\n")

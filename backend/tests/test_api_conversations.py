@@ -115,6 +115,7 @@ async def test_other_users_cannot_see_open_rename_or_delete_my_chat(
     other = other_user["headers"]
     assert (await client.get("/api/conversations", headers=other)).json() == []
     assert (await client.get(url, headers=other)).status_code == 404
+    assert (await client.get(f"{url}/export", headers=other)).status_code == 404
     assert (await client.patch(url, headers=other, json={"title": "x"})).status_code == 404
     assert (await client.delete(url, headers=other)).status_code == 404
 
@@ -144,3 +145,15 @@ def test_titles_are_tidied_and_shortened():
     long_title = make_title("word " * 50)
     assert len(long_title) <= 80
     assert long_title.endswith("…")
+
+
+async def test_export_conversation_as_markdown(client, user, fake_agent):
+    answer = await ask(client, user, "How long do solar panels last?")
+    url = f"/api/conversations/{answer['conversation_id']}/export"
+    response = await client.get(url, headers=user["headers"])
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/markdown")
+    assert "attachment" in response.headers["content-disposition"]
+    assert response.text.startswith("# How long do solar panels last?")
+    assert "> [1] solar.txt" in response.text
+    assert (await client.get(url)).status_code == 401
