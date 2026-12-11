@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Theme: the Zerobounds look (same tokens as the calling-agent app).
+   Cream background, orange #e1603e, deep-brown accents, Fraunces headings + Manrope text.
+   Buttons use a deeper orange (#c94a28) so white text stays readable (4.7:1).
+   Components use these names (bg-primary, text-muted-foreground...), never raw colours,
+   so the whole look lives in this one file.
+
+   Light/dark: each token is light-dark(light value, dark value). The browser picks one based on
+   color-scheme: "light dark" follows the computer's setting, and the theme toggle in the nav bar
+   can force light or dark by setting data-theme on <html>. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fbf9f4, #0b0b0b);
+  --foreground: light-dark(#2b2421, #f5f5f5);
+  --card: light-dark(#ffffff, #171717);
+  --card-foreground: light-dark(#2b2421, #f5f5f5);
+  --primary: light-dark(#c94a28, #e8704f);
+  --primary-foreground: light-dark(#ffffff, #0b0b0b);
+  --primary-ink: light-dark(#8c3417, #f29a7a);
+  --brand: light-dark(#e1603e, #e8704f);
+  --muted: light-dark(#f4efe7, #222222);
+  --muted-foreground: light-dark(#6b605a, #a3a3a3);
+  --accent: light-dark(#fcefe9, #2a1f1a);
+  --accent-foreground: light-dark(#8c3417, #f8c7b3);
+  --border: light-dark(#ebe4d9, rgb(255 255 255 / 9%));
+  --input: light-dark(#e2d9cc, rgb(255 255 255 / 14%));
+  --ring: light-dark(#e1603e, #e8704f);
+  --radius: 0.875rem;
+  --success: light-dark(#2f7d4f, #6fcf97);
+  --success-soft: light-dark(#e7f3ec, #12261b);
+  --warning: light-dark(#8a5a00, #f2c46d);
+  --warning-soft: light-dark(#fbf1dc, #2a2110);
+  --danger: light-dark(#b42318, #f28b82);
+  --danger-soft: light-dark(#fdecea, #2c1513);
+  --info: light-dark(#2f5f9e, #8db4ec);
+  --info-soft: light-dark(#e9f0fa, #14202f);
+  --violet: light-dark(#6a4b9c, #c3a8f0);
+  --violet-soft: light-dark(#f0ebf8, #221a2e);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-brand: var(--brand);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Markdown answers (react-markdown inside .prose) use the theme colours too. */
+.prose {
+  --tw-prose-body: var(--card-foreground);
+  --tw-prose-headings: var(--card-foreground);
+  --tw-prose-bold: var(--card-foreground);
+  --tw-prose-links: var(--primary-ink);
+  --tw-prose-bullets: var(--brand);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-code: var(--primary-ink);
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+/* Slightly larger text: 17px instead of 16px (sizes are in rem, so spacing scales too).
+   Must stay outside @layer base, or Tailwind drops it. */
+html {
+  font-size: 106.25%;
+}
