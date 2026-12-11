@@ -4,6 +4,8 @@
 
 Upload PDFs, Word files or notes, ask questions in plain language, and get answers grounded in your files, with numbered citations you can hover to see the exact passage. When your documents don't cover a question, an agent falls back to web search or a calculator and says so.
 
+**[▶ Try the live demo](https://docucite-chi.vercel.app)** (no sign-up: a guest account with a sample company handbook is created for you)
+
 [![CI](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/ci.yml)
 [![Evals](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/evals.yml/badge.svg)](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/evals.yml)
 [![Deploy backend](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/deploy-backend.yml/badge.svg)](https://github.com/abdulquyyum14597-code/docucite/actions/workflows/deploy-backend.yml)
