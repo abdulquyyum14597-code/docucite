@@ -29,6 +29,7 @@ Upload PDFs, Word files or notes, ask questions in plain language, and get answe
 - **Live agent steps**: answers stream in token by token, with each step of the agent shown as it runs.
 - **Documents**: upload PDF, Word, Markdown and text files, see processing status, read a document's text, and choose which documents an answer may use.
 - **Saved chats**: conversation history with rename and delete, follow-up questions, regenerate, copy.
+- **Markdown export**: download any chat as a `.md` transcript with every answer's numbered sources (document + page, or web link) listed under it. Also available as `GET /api/conversations/{id}/export`.
 - **Accounts and a demo mode**: email/password login (JWT), plus throwaway guest accounts that expire after 24 hours, with rate limits.
 - **Feedback and observability**: 👍/👎 on every answer is linked to its LangSmith trace; a LangSmith dashboard tracks volume, latency, tokens, feedback and errors.
 
