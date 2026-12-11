@@ -91,7 +91,7 @@ export default function NavBar() {
       <nav className="mx-auto flex h-full max-w-6xl items-center gap-1 px-4 text-sm">
         <Link href="/" className="mr-4 flex items-center gap-2">
           <LogoMark />
-          <span className="font-heading text-lg font-semibold tracking-tight">RAG Chatbot</span>
+          <span className="font-heading text-lg font-semibold tracking-tight">DocuCite</span>
         </Link>
 
         {email &&
