@@ -1,7 +1,7 @@
 [project]
-name = "rag-chatbot-backend"
+name = "docucite-backend"
 version = "0.1.0"
-description = "FastAPI backend for a RAG chatbot with hybrid retrieval, reranking and LangGraph"
+description = "DocuCite: FastAPI backend for chatting with documents with hybrid retrieval, reranking and LangGraph"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

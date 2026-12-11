@@ -1840,7 +1840,7 @@ wheels = [
 ]
 
 [[package]]
-name = "rag-chatbot-backend"
+name = "docucite-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
