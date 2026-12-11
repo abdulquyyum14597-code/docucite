@@ -12,6 +12,7 @@ import DocumentViewer, { type ViewerTarget } from "@/components/DocumentViewer";
 import SourcesPanel from "@/components/SourcesPanel";
 import {
   deleteConversation,
+  downloadConversation,
   getConversation,
   getMe,
   listConversations,
@@ -307,6 +308,14 @@ export default function ChatPage() {
     }
   }
 
+  async function exportChat(id: string) {
+    try {
+      await downloadConversation(id, chats?.find((c) => c.id === id)?.title ?? "chat");
+    } catch (err) {
+      if (!handleAuth(err)) toast("Couldn't export the chat", "error");
+    }
+  }
+
   async function remove(chat: ConversationSummary) {
     if (!confirm(`Delete the chat "${chat.title}"?`)) return;
     try {
@@ -385,6 +394,14 @@ export default function ChatPage() {
             >
               Chats & sources
             </button>
+            {conversationId && (
+              <button
+                onClick={() => exportChat(conversationId)}
+                className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
+              >
+                Export
+              </button>
+            )}
             <button
               onClick={newChat}
               className="rounded-md border bg-card px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"

@@ -288,6 +288,17 @@ export async function deleteConversation(id: string): Promise<void> {
   await authFetch(`/api/conversations/${id}`, { method: "DELETE" });
 }
 
+// Saves the chat as a Markdown file (transcript + sources) via a temporary download link.
+export async function downloadConversation(id: string, title: string): Promise<void> {
+  const blob = await (await authFetch(`/api/conversations/${id}/export`)).blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${title.replace(/[^\w\- ]+/g, "").trim() || "chat"}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 // ---- Auth ----
 
 // Sign up. The backend wants JSON and replies with a token.
