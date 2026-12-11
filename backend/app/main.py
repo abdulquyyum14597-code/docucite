@@ -26,7 +26,7 @@ async def lifespan(_: FastAPI):
     await asyncio.to_thread(wait_for_all_tracers)
 
 
-app = FastAPI(title="RAG Chatbot API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="DocuCite API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
